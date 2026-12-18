@@ -51,8 +51,8 @@ set $left h
 set $right l 
 
 #hide titlebar
-for_window [class="^.*"] border pixel 2
-new_window 1pixel
+default_border pixel 2
+default_floating_border pixel 2
 
 # use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
