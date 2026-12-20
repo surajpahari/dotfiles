@@ -1,0 +1,14 @@
+# wallust: builds a color scheme from the wallpaper and writes it into each app.
+# Run:  ~/.config/hypr/scripts/wallpaper.sh [image]   (or: wallust run <image>)
+backend = "kmeans"
+color_space = "lch"
+palette = "dark16"
+check_contrast = true
+
+[templates]
+waybar = { template = "waybar-colors.css", target = "~/.config/waybar/colors.css" }
+kitty  = { template = "kitty-colors.conf", target = "~/.config/kitty/colors.conf" }
+hypr   = { template = "hypr-colors.conf",  target = "~/.config/hypr/colors.conf" }
+wofi   = { template = "wofi-style.css",    target = "~/.config/wofi/style.css" }
+starship = { template = "starship.toml", target = "~/.config/starship.toml" }
+hyprlock = { template = "hyprlock.conf", target = "~/.config/hypr/hyprlock.conf" }

@@ -1,0 +1,12 @@
+# wofi app launcher config (colors: ~/.config/wallust/templates/wofi-style.css)
+show=drun
+width=560
+height=420
+location=center
+prompt=search
+allow_images=true
+image_size=26
+insensitive=true
+matching=fuzzy
+hide_scroll=true
+no_actions=true

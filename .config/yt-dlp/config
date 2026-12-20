@@ -1,0 +1,2 @@
+# YouTube needs a JavaScript runtime to solve its challenges; use the installed Node.js
+--js-runtimes node
