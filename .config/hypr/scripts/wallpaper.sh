@@ -48,6 +48,7 @@ fi
 # 3. reload everything that uses them (starship reads its file on every prompt)
 pkill -x waybar || true             # waybar: restarted by waybar-keepalive.sh (live reload can crash it)
 pkill -SIGUSR1 -x kitty  || true     # kitty: colors in every open window
+pkill -SIGUSR1 -x cava || true   # visualizer re-reads its colors
 hyprctl reload >/dev/null            # window borders
 makoctl reload 2>/dev/null || true   # notifications
 

@@ -1,0 +1,5 @@
+# kitty session for workspace Y (Super+Y): player on top, cava visualizer below.
+layout splits
+launch --title player sh -c 'exec ~/.config/hypr/scripts/ytmusic.py --panel'
+focus
+launch --location=hsplit --bias=35 --title visualizer cava

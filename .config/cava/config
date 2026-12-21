@@ -1,0 +1,33 @@
+## cava visualizer: Super+Shift+Y (or Super+Y > Visualizer)
+## Generated from the wallpaper by wallust / palette.py: edit the template in
+## ~/.config/wallust/templates/cava.conf, not ~/.config/cava/config.
+
+[general]
+framerate = 60
+# 0 = as many bars as fit the window
+bars = 0
+bar_width = 2
+bar_spacing = 1
+sensitivity = 100
+
+[input]
+# "pulse" works with PipeWire too (Ubuntu's cava has no direct pipewire input): shows whatever is playing
+method = pulse
+source = auto
+
+[output]
+method = noncurses
+
+[color]
+# transparent background (the kitty window's glass shows through), bars fade
+# from the wallpaper's accent at the bottom to its brightest color at the top
+background = default
+gradient = 1
+gradient_color_1 = '#6f69d3'
+gradient_color_2 = '#6990d3'
+gradient_color_3 = '#92b1e8'
+gradient_color_4 = '#eceff4'
+
+[smoothing]
+noise_reduction = 77
+monstercat = 1

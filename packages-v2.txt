@@ -43,5 +43,6 @@ python3-pil
 mpv
 mpv-mpris
 playerctl
+cava
 yt-dlp
 nodejs

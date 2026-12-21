@@ -13,3 +13,4 @@ wofi   = { template = "wofi-style.css",    target = "~/.config/wofi/style.css" }
 starship = { template = "starship.toml", target = "~/.config/starship.toml" }
 hyprlock = { template = "hyprlock.conf", target = "~/.config/hypr/hyprlock.conf" }
 mako     = { template = "mako.conf",         target = "~/.config/mako/config" }
+cava     = { template = "cava.conf",         target = "~/.config/cava/config" }

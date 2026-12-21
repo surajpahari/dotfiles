@@ -16,7 +16,7 @@ FILES=(
     .config/hypr/colors.conf
     .config/hypr/scripts/wallpaper.sh
     .config/hypr/scripts/screenshot.sh
-    .config/hypr/scripts/ytplay.sh
+    .config/hypr/scripts/ytmusic.py
     .config/hypr/scripts/waybar-keepalive.sh
     .config/hypr/scripts/windows.py
     .config/waybar/config.jsonc
@@ -25,6 +25,7 @@ FILES=(
     .config/waybar/scripts/nepdate.py
     .config/kitty/kitty.conf
     .config/kitty/colors.conf
+    .config/kitty/ytmusic.session
     .config/wofi/config
     .config/wofi/style.css
     .config/wallust/wallust.toml
@@ -33,6 +34,7 @@ FILES=(
     .config/yt-dlp/config
     .config/mpv/mpv.conf
     .config/mako/config
+    .config/cava/config
     Pictures/wallpapers
 )
 
