@@ -1,0 +1,47 @@
+# Packages for the Hyprland v2 setup (Ubuntu). Install all with:
+#   sudo apt install $(grep -v '^#' ~/dotfiles/packages-v2.txt)
+# Not from apt:
+#   - Hack Nerd Font: download from https://www.nerdfonts.com/font-downloads into ~/.local/share/fonts, then fc-cache -f
+#   - yt-dlp (newer, for YouTube): sudo apt install pipx && pipx install "yt-dlp[default]"
+# desktop
+hyprland
+hyprpaper
+hyprlock
+hypridle
+waybar
+wofi
+nautilus
+resources
+pavucontrol
+brightnessctl
+network-manager
+# notifications
+libnotify-bin
+mako-notifier
+# screenshots
+grim
+slurp
+wl-clipboard
+jq
+# fingerprint unlock
+fprintd
+libpam-fprintd
+# terminal
+kitty
+starship
+eza
+bat
+fzf
+fd-find
+ripgrep
+neovim
+lazygit
+git
+# theming from the wallpaper (palette.py)
+python3-pil
+# music / YouTube audio
+mpv
+mpv-mpris
+playerctl
+yt-dlp
+nodejs

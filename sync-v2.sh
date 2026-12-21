@@ -18,6 +18,7 @@ FILES=(
     .config/hypr/scripts/screenshot.sh
     .config/hypr/scripts/ytplay.sh
     .config/hypr/scripts/waybar-keepalive.sh
+    .config/hypr/scripts/windows.py
     .config/waybar/config.jsonc
     .config/waybar/style.css
     .config/waybar/colors.css
@@ -31,6 +32,8 @@ FILES=(
     .config/wallust/templates
     .config/yt-dlp/config
     .config/mpv/mpv.conf
+    .config/mako/config
+    Pictures/wallpapers
 )
 
 if [[ "${1:-}" == --list ]]; then printf '%s\n' "${FILES[@]}"; exit 0; fi

@@ -3,11 +3,12 @@
  * bg/fg = base, color1 = primary accent, color2/6 = secondary, color3 = warning.
  */
 @import "colors.css";
+@define-color white #ffffff;   /* all bar text */
 
 * {
     font-family: "Hack Nerd Font", "Hack Nerd Font Mono", monospace;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: normal;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -16,14 +17,14 @@
 /* ── the bar itself is invisible: only the boxes float over the wallpaper ── */
 window#waybar {
     background-color: transparent;
-    color: @fg;
+    color: @white;
 }
 
 tooltip {
     background: alpha(@bg, 0.96);
     border: 1px solid @color1;
 }
-tooltip label { color: @fg; }
+tooltip label { color: @white; }
 
 /* ── every module is a steel "plate" with a lit edge ─────────────────── */
 #window,
@@ -32,7 +33,7 @@ tooltip label { color: @fg; }
     margin: 4px 2px;
     background-color: alpha(@bg, 0.55);
     border-left: 3px solid @color8;
-    color: @fg;
+    color: @white;
 }
 
 /* ── workspaces: dim cells, the active one burns ─────────────────────── */
@@ -43,7 +44,7 @@ tooltip label { color: @fg; }
 #workspaces button {
     padding: 0 7px;
     margin: 0 1px;
-    color: alpha(@fg, 0.5);
+    color: alpha(@white, 0.55);
     text-shadow: none;
     background-color: alpha(@bg, 0.35);
     border: 1px solid alpha(@color12, 0.2);
@@ -53,15 +54,15 @@ tooltip label { color: @fg; }
 
 #workspaces button:hover {
     background: alpha(@color1, 0.35);
-    color: @fg;
+    color: @white;
     box-shadow: none;
 }
 
 #workspaces button.active {
     border-radius: 6px;
-    border-color: @color1;
-    background-color: @color1;
-    color: @bg;
+    border-color: shade(@color1, 0.75);
+    background-color: shade(@color1, 0.75);
+    color: @white;
     box-shadow: 0 0 8px alpha(@color1, 0.9);
 }
 
@@ -75,9 +76,9 @@ tooltip label { color: @fg; }
 #window {
     border-left: none;
     border-radius: 6px;
-    background-color: @color1;
-    color: @bg;
-    font-weight: bold;
+    background-color: shade(@color1, 0.75);
+    color: @white;
+    font-weight: normal;
     font-family: "Hack Nerd Font Propo", sans-serif;
     font-size: 12px;
     text-shadow: none;
@@ -92,7 +93,7 @@ window#waybar.empty #window {
     animation: none;
 }
 
-/* ── filled "chips": gradients built from the wallpaper's colors ───────
+/* ── filled "chips": solid colors from the wallpaper's palette ──────────
  * They re-color automatically whenever the wallpaper (and colors.css) changes. */
 #datetime,
 #hw {
@@ -103,19 +104,19 @@ window#waybar.empty #window {
 }
 
 #datetime {
-    background-image: linear-gradient(90deg, alpha(@color1, 0.92), alpha(@color4, 0.92));
+    background-color: alpha(shade(@color1, 0.75), 0.92);   /* darkened for white text */
 }
 
 #hw {
     padding: 0 4px;
-    background-image: linear-gradient(90deg, alpha(@color2, 0.92), alpha(@color6, 0.92));
+    background-color: alpha(shade(@color2, 0.75), 0.92);
 }
 
 #datetime *,
 #hw * {
     font-family: "Hack Nerd Font Propo", "Hack Nerd Font", sans-serif;
-    font-weight: bold;
-    color: @bg;
+    font-weight: normal;
+    color: @white;
 }
 
 #clock,
@@ -157,12 +158,12 @@ window#waybar.empty #window {
     border: none;
 }
 
-#pulseaudio       { color: @color12; }
-#pulseaudio.muted { color: alpha(@fg, 0.4); }
-#network          { color: @color14; }
+#pulseaudio       { color: @white; }
+#pulseaudio.muted { color: alpha(@white, 0.45); }
+#network          { color: @white; }
 #network.disconnected { color: @color9; }
-#battery          { color: @fg; }
-#battery.charging, #battery.plugged { color: @color10; }
+#battery          { color: @white; }
+#battery.charging, #battery.plugged { color: @white; }
 #tray {
     margin-right: 8px;    /* breathing room before the screen edge */
     border-left: none;
@@ -170,16 +171,29 @@ window#waybar.empty #window {
 }
 
 /* warnings: the readout itself turns into a small alert chip */
-#cpu.warning, #memory.warning, #battery.warning:not(.charging) {
+#cpu.warning, #battery.warning:not(.charging) {
     background-color: alpha(@color3, 0.9);
     color: @bg;
     border-radius: 4px;
 }
 
-#cpu.critical, #memory.critical, #temperature.critical,
+#cpu.critical, #temperature.critical,
 #battery.critical:not(.charging) {
     border-radius: 4px;
     animation: alarm 0.6s steps(2) infinite;
+}
+
+/* memory: fixed traffic-light colors (not from the wallpaper)
+ *   75%+ yellow, 90%+ red   (thresholds: "states" in config.jsonc) */
+#hw #memory.warning {
+    background-color: #e5b417;
+    color: #1a1a1a;
+    border-radius: 4px;
+}
+#hw #memory.critical {
+    background-color: #e5484d;
+    color: #ffffff;
+    border-radius: 4px;
 }
 
 #tray > .needs-attention { background-color: @color9; }
@@ -198,6 +212,6 @@ window#waybar.empty #window {
     background-color: alpha(@color0, 0.75);
     border: 1px solid alpha(@color2, 0.8);
     border-radius: 6px;
-    color: @color11;
+    color: @white;
 }
-#mpris.paused { color: alpha(@fg, 0.5); }
+#mpris.paused { color: alpha(@white, 0.5); }

@@ -49,6 +49,7 @@ fi
 pkill -x waybar || true             # waybar: restarted by waybar-keepalive.sh (live reload can crash it)
 pkill -SIGUSR1 -x kitty  || true     # kitty: colors in every open window
 hyprctl reload >/dev/null            # window borders
+makoctl reload 2>/dev/null || true   # notifications
 
 name="$(basename "${img%.*}")"
 notify-send -i "$img" "Wallpaper" "${name//-/ }"
