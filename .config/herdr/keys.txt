@@ -1,0 +1,51 @@
+ HERDR KEYS, LazyVim style            (q closes this, j/k scroll, / searches)
+
+ Alt+Tab  normal mode, stays on       i  a  Esc  back to insert
+
+ WINDOWS (panes)
+   h j k l   Ctrl+h j k l             go to pane
+   Space -   Space |   Space }        split below / right / right
+   Space w d   Ctrl+W q   q           close pane
+   Space w m   Space u Z              zoom pane on / off
+   Ctrl + arrows                      resize pane
+   Ctrl+W  v s h j k l w p q          as in vim (Space w ... is the same)
+   Ctrl+W  H J K L                    swap pane left / down / up / right
+
+ BUFFERS (tabs)
+   H  L    [b  ]b    gT  gt           previous / next tab
+   Space b d                          close tab
+   Space b b   Space `                back to the last pane you were in
+   Space Tab Tab                      new tab      (also  t)
+   Space Tab  d  [  ]                 close / previous / next tab
+   1 - 9                              tab number
+
+ FIND, TOOLS
+   Space Space   Space ,   Space f f  pick a pane, agent or workspace
+   Space e                            sidebar on / off
+   Space g g                          lazygit
+   Space a c                          Claude in a new split
+   Space f t   Ctrl+/                 new terminal below
+   Up / Down, Enter                   choose a workspace
+   Space q q                          detach (everything keeps running)
+   Space ?   Space s k                this list
+   :                                  command line     (:h lists commands)
+
+ TEXT IN THE PANE (read only)
+   v  V                               select by character / line
+   /  ?                               search down / up, then n N
+   Ctrl+U  Ctrl+D  Ctrl+B  Ctrl+F     scroll            gg  G  top / bottom
+   then   h j k l w b e 0 $   move    y  copy    q  back to normal
+
+ COMMANDS (after  : )
+   :vs [agent]      split right      (optionally start claude/codex/… in it)
+   :sp [agent]      split down
+   :q               close pane        :only  close the other panes in this tab
+   :z               zoom pane on/off
+   :tabnew [name]   new tab           :tabc  close tab
+   :tabn / :tabp    next / prev tab   :tab N  go to tab N   :tabr NAME  rename tab
+   :e PATH          new workspace in PATH (e.g. :e ~/projects/my-app)
+   :wsr NAME        rename workspace  :wsc  close workspace
+   :wt BRANCH [BASE]  new git worktree workspace on BRANCH (from BASE)
+   :claude :codex :gemini :opencode …   start that agent in this pane
+   :lazygit         lazygit here      :keys  list of normal mode keys
+   :h               this help

@@ -35,6 +35,10 @@ FILES=(
     .config/mpv/mpv.conf
     .config/mako/config
     .config/cava/config
+    .config/herdr/config.toml
+    .config/herdr/ex.sh
+    .config/herdr/keys.txt
+    .config/herdr/modes.py
     Pictures/wallpapers
 )
 
